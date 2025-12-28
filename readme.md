@@ -3,8 +3,6 @@
 ## Group Members
 * Sofia Maule
 * Damiano Caon
-* Javier Martinez Gonzalez
-* Kidistandarge Kassa
 * Riccardo Dal Maschio
 
 ## Project description
