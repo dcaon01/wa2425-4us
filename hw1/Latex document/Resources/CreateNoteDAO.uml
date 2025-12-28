@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Diagram>
+  <ID>JAVA</ID>
+  <OriginalElement>it.unipd.dei.webapp.forus.daos.CreateNoteDAO</OriginalElement>
+  <nodes>
+    <node x="-108.5" y="188.0">it.unipd.dei.webapp.forus.daos.AbstractDAO</node>
+    <node x="-108.5" y="-15.0">it.unipd.dei.webapp.forus.daos.DataAccessObject</node>
+    <node x="-120.0" y="465.0">it.unipd.dei.webapp.forus.daos.CreateNoteDAO</node>
+  </nodes>
+  <notes />
+  <edges>
+    <edge source="it.unipd.dei.webapp.forus.daos.CreateNoteDAO" target="it.unipd.dei.webapp.forus.daos.AbstractDAO" relationship="GENERALIZATION">
+      <point x="0.0" y="-45.0" />
+      <point x="0.0" y="82.0" />
+    </edge>
+    <edge source="it.unipd.dei.webapp.forus.daos.AbstractDAO" target="it.unipd.dei.webapp.forus.daos.DataAccessObject" relationship="REALIZATION">
+      <point x="0.0" y="-82.0" />
+      <point x="0.0" y="45.0" />
+    </edge>
+  </edges>
+  <settings layout="Hierarchic Compact" zoom="1.240677966101695" showDependencies="false" x="34.0" y="280.0" />
+  <SelectedNodes>
+    <node>it.unipd.dei.webapp.forus.daos.CreateNoteDAO</node>
+  </SelectedNodes>
+  <Categories>
+    <Category>Constructors</Category>
+    <Category>Fields</Category>
+    <Category>Inner Classes</Category>
+    <Category>Methods</Category>
+    <Category>Properties</Category>
+  </Categories>
+  <SCOPE>All</SCOPE>
+  <VISIBILITY>private</VISIBILITY>
+</Diagram>
+

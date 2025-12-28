@@ -1,0 +1,21 @@
+target/
+*.jar
+*/classes/
+*/lib/
+.idea
+javadoc/
+
+# LaTeX files
+*.aux
+*.out
+*.log
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.bbl
+*.blg
+
+
+### OSX ###
+.DS_Store

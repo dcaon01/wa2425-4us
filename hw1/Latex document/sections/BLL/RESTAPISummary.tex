@@ -1,0 +1,80 @@
+\subsection{REST API Summary}
+
+%describe the REST API. If needed, add a few lines of text here, describing the content of the table.
+The following table summarizes the main REST endpoints available in the 4US platform. Each endpoint supports specific HTTP methods and functionalities, such as retrieving notes, managing forum topics, or interacting with responses. Endpoints that require the user to be authenticated or to be the resource owner are marked as filtered. All the following URIs have to start with \texttt{/rest}:
+\begin{longtable}{|p{.375\columnwidth}|p{.1\columnwidth} |p{.35\columnwidth}|p{.1\columnwidth}|} 
+\hline
+\textbf{URI} & \textbf{Method} & \textbf{Description} & \textbf{Filter} \\\hline
+
+\texttt{/note} & GET & Retrieve all notes available on the platform. & No \\
+\hline
+\texttt{/note} & POST & Upload a new note. & No \\
+\hline
+\texttt{/note/\{id\}} & GET & Retrieve the details of a specific note by its ID. & No \\
+\hline
+\texttt{/note/\{id\}} & PUT & Update a specific note. & No \\
+\hline
+\texttt{/note/\{id\}} & DELETE & Delete a specific note. & No \\
+\hline
+\texttt{/note/user/\{id\}} & GET & Retrieve all notes uploaded by a specific user. & No \\
+\hline
+\texttt{/note/saved/user/\{id\}} & GET & Retrieve all notes saved by a specific user. & No \\
+\hline
+\texttt{/forum} & GET & Retrieve all forum topics. & No \\
+\hline
+\texttt{/topic} & POST & Create a new discussion topic. & Yes \\
+\hline
+\texttt{/topic/\{id\}} & GET & Get a specific topic by ID. & No \\
+\hline
+\texttt{/topic/\{id\}} & PUT & Edit a topic (only if user is the owner). & Yes \\
+\hline
+\texttt{/topic/\{id\}} & DELETE & Delete a topic and its responses (only if user is the owner). & Yes \\
+\hline
+\texttt{/response/\{topicId\}} & GET & Retrieve all responses for a topic. & No \\
+\hline
+\texttt{/response/\{topicId\}/\{owner\}} & GET & Retrieve all responses for a topic filtered by owner. & No \\
+\hline
+\texttt{/response/\{topicId\}} & POST & Create a response for a specific topic. & Yes \\
+\hline
+\texttt{/response/\{responseId\}} & PUT & Edit a response (only if user is the owner). & Yes \\
+\hline
+\texttt{/response/\{responseId\}} & DELETE & Delete a response (only if user is the owner). & Yes \\
+\hline
+\texttt{/professor/} & GET& Retrieve all the professors available in the database  . & No \\
+\hline
+
+\hline
+\texttt{/professor/} & POST& Create a new  professor  in the database  . & Yes \\
+\hline
+\texttt{/professor/\{professorId\}} & GET & Retrieve the details of a professor with the specified ID . & No\\
+\hline
+\texttt{/professor/\{professorId\}} & PUT & Update the details of a professor of the specified ID . & Yes\\
+\hline
+
+\texttt{/professor/\{professorId\}} & DELETE & Delete the professor of the specified ID . & Yes \\
+\hline
+
+\hline
+\texttt{/subject/} & GET& Retrieve all the subjects available in the database  . & No \\
+\hline
+\texttt{/subject/} & POST& Create new subject in the data base. & Yes \\
+\hline
+\texttt{/subject/\{subjectId\}} & GET & Retrieve the subject with the specified ID . & No \\
+\hline
+\texttt{/subject/\{subjectId\}} & PUT & Update the details of the subject of the specified ID . & Yes \\
+\hline
+\texttt{/subject/\{subjectId\}} & DELETE & Delete the subject of the specified ID . & Yes \\
+\hline
+\texttt{/reviews} & GET & Get all the reviews. & No \\
+\hline
+\texttt{/reviews/\{id\}} & DELETE & Delete a review with \texttt{id} as identifier. & Yes \\
+\hline
+\texttt{/reviews/user/\{id\}} & GET & Get all the reviews of a user with \texttt{id} as identifier. & Yes \\
+\hline
+\texttt{/users/\{id\}} & DELETE & Delete a user with \texttt{id} as identifier. & Yes \\
+\hline
+
+
+\caption{REST API}
+\label{tab:termGlossary}
+\end{longtable}

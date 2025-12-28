@@ -1,0 +1,125 @@
+\subsection{Sequence Diagram}
+
+%\includegraphics[]{sequenceDiagram.pdf}
+
+%describe here the sequence diagram
+In this section, two main sequence diagrams will be presented: the servlets sequence diagram and the REST resources sequence diagrams. These two have been selected for further analysis, as the sequence diagrams for filters and resources are relatively straightforward, while the DAO diagrams can be considered part of the ones that will be discussed subsequently.
+
+\subsubsection{Servlets}
+
+The sequence diagram presented in Figure 12 illustrates the internal workflow of the \texttt{CreateNoteServlet} during the handling of an HTTP \texttt{POST} request via its \texttt{doPost()} method.
+
+It is important to clarify that this diagram starts from the invocation of the \texttt{doPost()} method. However, the actual execution flow begins earlier and is managed internally by the web server. Specifically, the complete sequence leading up to \texttt{doPost()} involves the following steps:
+
+\begin{enumerate}
+	\item An actor (typically a user or client) sends an HTTP \texttt{POST} request to the web server targeting the \texttt{CreateNoteServlet}.
+	\item The web server instantiates the servlet if it is not already active.
+	\item If this is the first time the servlet is being accessed, the web server invokes the \texttt{init()} method, inherited from \texttt{AbstractDatabaseServlet}, to perform necessary initializations (e.g., database connection setup).
+	\item Finally, the web server invokes the \texttt{service()} method, which dispatches the request to \texttt{doPost()}.
+\end{enumerate}
+
+\noindent These initial server-side operations are not shown in the diagram, as they are handled automatically by the servlet container. However, they are essential for understanding the servlet's lifecycle.
+\\\\
+\noindent The \texttt{CreateNoteServlet} is used here as a representative example to illustrate the servlet workflow. The same logical flow applies to the other servlets described in previous sections.
+\\\\
+\textbf{Diagram analysis:} \\Once \texttt{doPost()} is invoked, the servlet proceeds with the following operations:
+
+\begin{itemize}
+
+	\item The servlet requests a unique identifier from the \texttt{IdGenerator} (1.1) and uses it to instantiate a new \texttt{Note} object (1.2). Clearly, this call is not common to all servlets, but only to those that require the generation of a new ID. 
+	
+	\item A new \texttt{CreateNoteDAO} is created (1.3), which also initializes its superclass \texttt{AbstractDAO} (1.3.1). The servlet then calls \texttt{access()} (1.4), which internally invokes \texttt{doAccess()} (1.4.1) to prepare the database connection.
+	
+	\item The servlet performs a series of \texttt{create()} operations (1.5 to 1.10) to persist the note and related entities (e.g., metadata, tags).
+	
+	\item The servlet concludes by removing context-related information such as IP address, action, and resource from the \texttt{LogContext} (1.11 to 1.13), to clean up thread-local storage.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width= 0.7\textwidth]{Resources/CreateNoteServletSeqDiag.png}
+	\caption{Servlets' sequence diagram}
+	\label{fig:create-note-seq}
+\end{figure}
+
+
+
+
+
+
+
+
+
+\subsubsection{REST Resources}
+To analyze the sequence of operations for a REST resource, we will rely on two separate sequence diagrams: one illustrating the behavior of the \texttt{RestDispatcherServlet}, and another highlighting the typical process followed by a \texttt{RestResource} class.
+
+\paragraph{RestDispatcherServelt}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width= 0.45\textwidth]{Resources/RestDispatcherSeqDiag.png}
+	\caption{RestDispatcher sequence diagram}
+	\label{fig:rest-dispatcher-seq}
+\end{figure}
+
+The sequence diagram shown in Figure~\ref{fig:rest-dispatcher-seq} illustrates the internal workflow of the \\ \texttt{RestDispatcherServlet}, focusing specifically on the execution of the \texttt{processForum()} method.
+
+Before analyzing the diagram in detail, it is important to emphasize two key points:
+
+\begin{enumerate}
+	\item The \texttt{RestDispatcherServlet} is itself a servlet. Therefore, all the considerations discussed in the previous section regarding servlet lifecycle management by the web server are fully applicable here as well. This includes the handling of the HTTP request by the web server, the optional instantiation of the servlet (if not already initialized), the invocation of the \texttt{init()} method if needed, and finally the dispatching of the request to the appropriate method via the \texttt{service()} method.
+	
+	\item The diagram begins at the invocation of \texttt{processForum()}, which occurs internally within the \texttt{service()} method of the \texttt{RestDispatcherServlet}. In reality, \texttt{processForum()} is only one of several \texttt{process...()} methods defined for handling different types of REST resources. Upon receiving a request, the servlet iteratively invokes all available \texttt{process...()} methods. However, only the method that matches the URI pattern of the incoming request will complete its execution. All others terminate early after determining that the request URI does not correspond to their associated resource. The choice of \texttt{processForum()} in this context is therefore purely representative, and its sequence diagram is intended to illustrate the general behavior common to all \texttt{process...()} methods.
+\end{enumerate}
+
+\noindent \textbf{Diagram Analysis} \\
+The interaction flow within the diagram proceeds as follows:
+
+\begin{itemize}
+	\item The \texttt{RestDispatcherServlet} creates an instance of the appropriate resource handler class—in this case, \texttt{ListAllTopicsRR} (1.1). This in turn constructs its superclass \texttt{AbstractRR} (1.1.1), which handles shared logic among all REST resource classes.
+	
+	\item The \texttt{serve()} method is called (1.2), which triggers a series of operations starting with \texttt{checkMethodMediaType()} (1.2.1). This step ensures that the HTTP method and content negotiation headers are valid.
+	
+	\item Several domain entities and message objects are created (1.2.1.1 to 1.2.1.10), each of which is converted to JSON via the \texttt{toJSON()} method. The resulting JSON is written to the response stream by invoking \texttt{writeJSON()} from \texttt{AbstractResource}.
+	
+	\item The \texttt{doServe()} method is called (1.2.2).
+	
+	\item Finally, context-related information such as the action and resource identifiers are removed from the \texttt{LogContext} (1.2.5 and 1.2.6).
+	
+	\item Additional steps may be performed depending on the response object (1.3 to 1.4.1), particularly for encapsulating the final message to return to the client.
+\end{itemize}
+
+
+
+
+
+
+
+
+
+\paragraph{REST Resource}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width= 0.7\textwidth]{Resources/ListTopicsRRSeqDiag.png}
+	\caption{Resourse sequence diagram}
+	\label{fig:list-topics-seq}
+\end{figure}
+
+Figure~\ref{fig:list-topics-seq} presents the sequence diagram corresponding to the execution of the \texttt{doServe()} method in the \texttt{ListAllTopicsRR} class. As explained in the previous section, this class represents a typical \texttt{RestResource} handler, and its internal flow is used here to exemplify the general behavior of all resource-handling classes in the application.
+\\\\
+\textbf{Diagram analysis}\\
+The sequence begins with the invocation of \texttt{doServe()} (1.0), which is the main method responsible for processing a RESTful request. The method execution proceeds through the following steps:
+
+\begin{itemize}
+	\item An instance of \texttt{ListAllTopicsDAO} is created (1.1), which in turn initializes its superclass \texttt{AbstractDAO} (1.1.1). This setup prepares the DAO layer for database interaction as described in previous sections.
+	
+	\item The resource handler calls the \texttt{access()} method (1.2), which internally delegates the connection and query setup to the \texttt{doAccess()} method of the abstract DAO (1.2.1).
+	
+	\item The system packs several \texttt{Topics} via the \texttt{ResourceLis} and builds the \texttt{Message} object (1.3, 1.5, 1.7), each representing a component of the final response. For each of these, the \texttt{toJSON()} method is called (1.4, 1.6, 1.8) to serialize the data into JSON format.
+	
+	\item The serialized content is written to the HTTP response stream using the \texttt{writeJSON()} method of the \texttt{AbstractResource} class (1.4.1, 1.6.1, 1.8.1). This ensures that the response is correctly formatted and sent back to the client.
+\end{itemize}
+
+
+
+\noindent \textbf{Note.} The \texttt{ListAllTopicsRR} class is a concrete implementation of a REST resource handler. The structure, method calls, and object interactions illustrated here are representative of all other \texttt{RestResource} classes in the system. Each such class implements its own version of \texttt{doServe()} to handle specific endpoints, while leveraging common DAO logic and shared response utilities.

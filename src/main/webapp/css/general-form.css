@@ -1,0 +1,56 @@
+.general-form-input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 100%;
+}
+
+#general-form {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    gap: 30px;
+    align-self: center;
+}
+
+#review-topic-selection {
+    display: flex;
+    gap: 20px;
+    flex-direction: row;
+    width: 100%;
+}
+
+#review-topic-selection .general-form-input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 50%;
+    max-width: 100%;
+}
+
+#numeric-input {
+    width: 60px;
+    user-select: none;
+}
+
+.general-form-button-container {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+#general-form-button {
+    width: 30%;
+}
+
+#error-messages-container {
+    box-sizing: border-box;
+    width: 100%;
+    border: solid 1px #a80a0a;
+    background-color: #ff6a6a;
+    color: #a80a0a;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 0.8rem;
+}

@@ -1,0 +1,22 @@
+\subsection{REST Error Codes}
+
+%If needed, add few lines of text, describing the error codes table
+
+\begin{longtable}{|p{.15\columnwidth}|p{.2\columnwidth} |p{.6\columnwidth}|} 
+\hline
+\textbf{Error Code} & \textbf{HTTP Status Code} & \textbf{Description} \\\hline
+
+E401 & 401 Unauthorized & User not logged in \\\hline
+E4A2 & 402 Forbidden & Forbidden delete or edit: not topic or response owner \\\hline
+E4A5 & 400 Bad Request & Unsupported operation \\\hline
+E4A7 & 400 Bad Request & Malformed request or missing required fields \\\hline
+E4A8 & 400 Bad Request & Cannot create the object: no JSON object found in the request \\\hline
+E5A0 & 404 Not Found & No resource found (DAO returned no results) \\\hline
+E5A1 & 500 Internal Server Error & Unexpected server-side exception occurred \\\hline
+E5A2 & 500 Internal Server Error & Cannot create the note: unexpected error \\\hline
+E5A3 & 404 Not Found & Resource not found \\\hline
+E5A4 & 500 Internal Server Error & Unexpected database error during operation \\\hline
+
+\caption{Describe in this table your REST API}
+\label{tab:termGlossary}
+\end{longtable}

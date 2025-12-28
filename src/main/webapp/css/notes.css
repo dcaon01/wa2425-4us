@@ -1,0 +1,424 @@
+/* For Notes, Forum, Reviews */
+.functionalities-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* FORMS BUTTONS*/
+.reset-button {
+    background-color: #eee;
+    color: #333;
+    border-radius: 20px;
+    font-family: "Poppins", sans-serif;
+    padding: 8px 16px;
+    border: none;
+    font-size: 0.9rem;
+}
+
+.reset-button:hover {
+    background-color: #ddd;
+}
+
+
+/* FORUM PAGE */
+.forum-container {
+    padding: 120px 70px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.topic-section {
+    background-color: #fff6f6;
+    border: 1px solid #ffcccc;
+    border-radius: 10px;
+    padding: 20px 25px;
+    margin-bottom: 15px; /* ridotto da 25px */
+    box-shadow: 0px 3px 8px rgba(255, 49, 49, 0.05);
+    transition: box-shadow 0.2s ease, background-color 0.3s ease;
+}
+.topic-section h2,
+.topic-section h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.topic-section p {
+    font-size: 0.95rem;
+    color: #444;
+    margin: 4px 0 12px 0;
+}
+
+.topic-section small {
+    font-size: 0.8rem;
+    color: #999;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.topic-section a {
+    color: #ff3131;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.topic-section a:hover {
+    text-decoration: underline;
+}
+
+.topic-form {
+    margin-top: 40px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    background-color: #f9f9f9;
+}
+
+.topic-form input {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+}
+
+.title-filter-form {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+/* TOPIC DETAIL */
+.response-list {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.response {
+    padding: 15px 20px;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    border-left: 4px solid #ff3131;
+}
+
+.response small {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.no-response, .not-found {
+    color: #888;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+
+/* NOTES */
+/*.notes-section {*/
+/*    background-color: #fff6f6;*/
+/*    border: 1px solid #ffcccc;*/
+/*    border-radius: 10px;*/
+/*    !*padding: 20px 25px;*!*/
+/*    padding: 5% 6%;*/
+/*    margin-bottom: 15px; !* ridotto da 25px *!*/
+/*    box-shadow: 0px 3px 8px rgba(255, 49, 49, 0.05);*/
+/*    transition: box-shadow 0.2s ease, background-color 0.3s ease;*/
+/*    word-wrap: break-word;*/
+/*    overflow-wrap: break-word;*/
+/*}*/
+.notes-section {
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 25px 30px;
+    margin: 0 auto 20px auto;
+    box-shadow: 0px 3px 8px rgba(255, 49, 49, 0.05);
+    transition: box-shadow 0.2s ease, background-color 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.notes-section-span {
+    color: #555;
+    display: flex;
+    width: 100%;
+}
+
+.notes-form {
+    margin-right: 2%;
+    display: inline;
+}
+
+.note-details {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+}
+
+@media (max-width: 600px) {
+    .notes-form {
+        display: block;
+        margin-bottom: 10px; /* add vertical spacing */
+        padding-top: 0;
+    }
+}
+
+.checkbox{
+    width: auto;
+}
+
+/*---------------*/
+.note-header-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.note-title {
+    margin: 0;
+    font-weight: 600;
+}
+
+.checkbox {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+/* Mobile view: put checkbox to top-right */
+@media (max-width: 600px) {
+    .note-header-wrapper {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .checkbox {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .note-title {
+        order: 1;
+        flex: 1;
+    }
+}
+
+.custom-file-label-notes {
+    display: inline-block;
+    background-color: #ff3131;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+}
+
+.custom-file-label-notes:hover {
+    background-color: #e02727;
+}
+
+/* -------- create-note-form ---------------- */
+.note-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.note-form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-button-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (max-width: 500px) {
+    .form-button-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.custom-file-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.file-name-placeholder {
+    font-size: 0.85rem;
+    color: #555;
+    font-style: italic;
+    padding-left: 10px;
+}
+
+.custom-file-wrapper-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.file-name-placeholder {
+    font-size: 0.85rem;
+    color: #555;
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
+}
+
+@media (max-width: 600px) {
+    .file-name-placeholder {
+        max-width: 100%;
+    }
+}
+
+.note-form-container label {
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+/* Unify styling between input and select */
+.notes-input,
+.notes-select {
+    width: 100%;
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid black;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+}
+
+
+/* ------ show-saved-notes-result ----- */
+.download-icon-button {
+    background-color: #eee;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.download-icon-button:hover {
+    background-color: #ddd;
+}
+
+.download-icon-button i {
+    color: #333;
+}
+
+.notes-button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .notes-button-group {
+        flex-direction: column;
+        align-items: center;   /* 🔥 centers each button on mobile too */
+        gap: 8px;
+    }
+
+    .notes-form {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+}
+
+
+.note-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.note-header-wrapper-saved-notes {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.note-title-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.note-download-form {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+@media (max-width: 600px) {
+    .note-download-form {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        top: auto;
+        margin: 10px;
+    }
+
+    .note-content-wrapper {
+        padding-bottom: 45px; /* room for download button */
+    }
+}
+
+.center-form {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.center-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.notes-username-tag {
+    text-decoration: none;
+    user-select: none;
+    color: #555;
+}
+
+.notes-username-tag:hover {
+    text-decoration: underline;
+}
+

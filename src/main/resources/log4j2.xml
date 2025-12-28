@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="DEBUG" monitorInterval="0" name="log4j2-config">
+    <Appenders>
+    <!-- Insert in the mylogs directory in the webapp tomcat folder -->
+        <!--<RollingRandomAccessFile name="RFILE" fileName="${sys:catalina.base}/logs/4us.log"
+                                 filePattern="${sys:catalina.base}/logs/$${date:yyyy-MM}/4us-%d{yyyyMMdd}-%i.log.gz"> -->
+        <!--<RollingRandomAccessFile name="RFILE" fileName="/usr/local/tomcat/webapps/4US-logs/4us.log"
+                                 filePattern="/usr/local/tomcat/webapps/4US-logs/$${date:yyyy-MM}/4us-%d{yyyyMMdd}-%i.log.gz">-->
+        <RollingRandomAccessFile name="RFILE" fileName="/usr/local/tomcat/logs/forus.log"
+                                 filePattern="/usr/local/tomcat/logs/$${date:yyyy-MM}/4us-%d{yyyyMMdd}-%i.log.gz">
+            <PatternLayout>
+                <Pattern>%d{yyyy-MM-dd HH:mm:ss,SSS}{Europe/Rome} %level [%thread] %class{1}.%method(%file:%line)%n\tIP = %MDC{IP}; USER = %MDC{USER}; ACTION = %MDC{ACTION}; RESOURCE = %MDC{RESOURCE}%n\t%message%n\t%throwable%n</Pattern>
+            </PatternLayout>
+            <Policies>
+                <TimeBasedTriggeringPolicy />
+                <SizeBasedTriggeringPolicy size="250 MB"/>
+            </Policies>
+        </RollingRandomAccessFile>
+        <Console name="STDOUT" target="SYSTEM_OUT">
+            <PatternLayout>
+                <Pattern>%d{yyyy-MM-dd HH:mm:ss,SSS}{Europe/Rome} %level [%thread] %class{1}.%method(%file:%line)%n\tIP = %MDC{IP}; USER = %MDC{USER}; ACTION = %MDC{ACTION}; RESOURCE = %MDC{RESOURCE}%n\t%message%n\t%throwable%n</Pattern>
+            </PatternLayout>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Root level="TRACE">
+            <AppenderRef ref="RFILE" level="INFO"/>
+            <AppenderRef ref="STDOUT" level="INFO"/>
+        </Root>
+    </Loggers>
+</Configuration>

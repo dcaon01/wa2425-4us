@@ -1,0 +1,287 @@
+\subsection{Class Diagram}
+
+%\includegraphics[]{ClassDiagram.pdf}
+
+%Describe here the class diagram of your project
+
+%Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+In the following sections, the class diagrams are presented according to the main packages of the application: \texttt{daos}, \texttt{resources}, \texttt{rest}, \texttt{servlets}, and \texttt{filters}. The \texttt{util} package is not examined in detail, as its classes do not have significant dependencies or interactions with one another.
+
+
+
+
+
+
+
+
+
+
+\subsubsection*{DAOs}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width= 0.5\textwidth]{Resources/CreateNoteDAO.png}
+	\caption{DAO's class diagram}
+\end{figure}
+
+The image above illustrates the class diagram for the \texttt{CreateNoteDAO}, which serves as a reference for the structure adopted by all DAO classes in the application. Each DAO follows a similar pattern, implementing the \texttt{DataAccessObject} interface and extending the abstract class \texttt{AbstractDAO}, which together define a consistent and reusable data access architecture. The \texttt{CreateNoteDAO} is used here as a representative example of how DAOs interact with these shared base components.
+
+\vspace{0.5em} \noindent Below is the list of all DAO classes implemented in the application:
+\begin{multicols}{2}
+	\begin{itemize}
+		\item CreateCourseDAO
+		\item CreateCourseSubjectDAO
+		\item CreateNoteDAO
+		\item CreateProfessorDAO
+		\item CreateResponseDAO
+		\item CreateReviewDAO
+		\item CreateSavedNoteDAO
+		\item CreateSubjectDAO
+		\item CreateTopicDAO
+		\item CreateUserDAO
+		\item DeleteCourseByIdDAO
+		\item DeleteCourseSubjectByIdDAO
+		\item DeleteNoteByIdDAO
+		\item DeleteProfessorByIdDAO
+		\item DeleteResponseDAO
+		\item DeleteResponsesByTopicIdDAO
+		\item DeleteReviewDAO
+		\item DeleteSavedNoteByNoteDAO
+		\item DeleteSavedNoteDAO
+		\item DeleteSubjectByIdDAO
+		\item DeleteTopicByIdDAO
+		\item DeleteUserDAO
+		\item FindAllSubjectsDAO
+		\item FindAllCoursesDAO
+		\item FindAllCoursesSubjectsDAO
+		\item FindAllCoursesSubjectsWithNamesDAO
+		\item FindAllNotesDAO
+		\item FindAllProfessorsDAO
+		\item FindAllReviewsDAO
+		\item FindAllReviewsWithNamesDAO
+		\item FindAllSavedNotesByNoteDAO
+		\item FindAllSavedNotesByUserDAO
+		\item FindCourseByIdDAO
+		\item FindProfessorByIdDAO
+		\item FindNoteByIdDAO
+		\item FindNotesByCourseSubjectIdDAO
+		\item FindNotesByOwnerDAO
+		\item FindNotesFromSavedNotesByUserDAO
+		\item FindNotesNotAlreadySavedByCourseSubjectIdDAO
+		\item FindProfessorByIdDAO
+		\item FindResponseByIdDAO
+		\item FindReviewByIdDAO
+		\item FindReviewsByUserIdDAO
+		\item FindSubjectByIdDAO
+		\item FindTopicByIdDAO
+		\item FindUserByUsernameDAO
+		\item FindUserDAO
+		\item ListAllTopicsDAO
+		\item ListResponsesByTopicDAO
+		\item Reviews
+		\item SearchNotesByCourseSubjectDAO
+		\item UpdateNoteByIdDAO
+		\item UpdateProfessorByIdDAO
+		\item UpdateSubjectByIdDAO
+		\item UpdateResponseDAO
+		\item UpdateReviewDAO
+		\item UpdateTopicDAO
+		\item UpdateUserDAO
+	\end{itemize}
+\end{multicols}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsubsection*{Filters}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width= 0.6\textwidth]{Resources/UserFilter.png}
+	\caption{Filters' class diagram}
+\end{figure}
+
+The diagram illustrates the class structure of the filter components. Although the \texttt{UserFilter} is shown in the image, the same structure is also adopted by the \texttt{AuthFilter} and \texttt{ResourcesFilter}.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsubsection*{Resources}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width= 0.5\textwidth]{Resources/Note.png}
+	\caption{Resources' class diagram}
+\end{figure}
+The image above illustrates the class diagram for the \texttt{Note} resource, which serves as a representative example of the structure adopted by all resource classes within the application. Each resource extends the abstract class \texttt{AbstractResource}, which provides common functionality such as JSON serialization through the \texttt{writeJSON} and \texttt{toJSON} methods. Additionally, all resource classes implement the \texttt{ResourceInterface}, which defines a contract for converting objects to JSON.
+To support consistent data handling and exposure through the API, each resource class also provides a set of getter methods (\texttt{get...()}) corresponding to its fields. This ensures that all attributes of a resource can be accessed in a standardized way, promoting clarity and maintainability across the system.
+
+\vspace{0.5em} \noindent Below is the list of all Resource classes implemented in the application:
+
+\begin{multicols}{3}
+	\begin{itemize}
+		\item Actions
+		\item Course
+		\item CourseSubject
+		\item CourseSubjectDisplay
+		\item Message
+		\item Note
+		\item Professor
+		\item ResourceList
+		\item Responses
+		\item Review
+		\item SavedNote
+		\item Subject
+		\item Topic
+		\item User
+	\end{itemize}
+\end{multicols}
+
+
+\noindent It is important to note that the \texttt{ResourceList} class differs from the other resource classes, as it is not a domain-specific representation but a generic container used to serialize a list of objects implementing the \texttt{ResourceInterface}. It overrides the \texttt{writeJSON} method of \texttt{AbstractResource} to produce a JSON object containing an array of resources under the key \texttt{"resources"}, and is typically used to return collections of resources in API responses.
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsubsection*{Rest}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width= 0.5\textwidth]{Resources/CreateNoteRR.png}
+	\caption{Rest's class diagram}
+\end{figure}
+
+The image above illustrates the class diagram for the \texttt{CreateNoteRR} class, which serves as a representative example of the structure adopted by all REST-resource (RR) handlers in the application. Each RR class is responsible for processing a specific REST endpoint and extends the abstract class \texttt{AbstractRR}, which provides shared logic for managing HTTP requests and responses, logging, and media type verification.
+All RR classes also implement the \texttt{RestResourceInterface}, which defines the \texttt{serve()} method used to execute the request-specific logic. This logic is typically implemented in the overridden \texttt{doServe()} method, which is called internally by \texttt{serve()}. Parameters such as the HTTP request, response, and database connection are managed at the abstract level and passed to subclasses, allowing for a clean and modular handling of REST interactions across the system.//
+Below is the list of all the RR classes that follow the same structure as \texttt{CreateNoteRR}.
+
+\begin{multicols}{2}
+	\begin{itemize}
+		\item CreateNoteRR
+		\item CreateResponseRR
+		\item CreateTopicRR
+		\item CreateSubjectRR
+		\item CreateProfessorRR
+		\item DeleteNoteRR
+		\item DeleteResponseRR
+		\item DeleteResponsesByTopicIdRR
+		\item DeleteTopicRR
+	    \item DeleteSubjectRR
+	    \item DeleteProfessorRR
+	    \item DeleteReviewRR
+	    \item DeleteUserRR
+		\item EditResponseRR
+		\item EditTopicRR
+		\item FindAllSubjectsRR
+		\item FindAllProfessorsRR
+		\item FindProfessorByIdRR
+		\item FindSubjectByIdRR
+		\item FindNoteByIdRR
+		\item FindNotesByUserRR
+		\item FindSavedNotesByUserRR
+		\item FindAllReviews
+		\item FindReviewsByUserId
+		\item GetResponsesByTopicId
+		\item GetTopicByIdRR
+		\item ListAllTopicsRR
+		\item ListNotesRR
+		\item UpdateNoteRR
+		\item UpdateProfessorByIdRR
+		\item UpdateSubjectByIdRR
+	\end{itemize}
+\end{multicols}
+\subsubsection*{Servlets}
+ Figure 11 illustrates the class diagram for the \texttt{HomeServlet}, which serves as a representative example of the structure adopted by all servlet classes in the application. Each servlet extends the standard \texttt{HttpServlet} class, which is part of the Java Servlet API and itself extends \texttt{GenericServlet} and implements the \texttt{Servlet}, \texttt{ServletConfig}, and \texttt{Serializable} interfaces. These interfaces define the basic contract for servlet lifecycle management, configuration access, and object serialization.
+
+Application-specific servlets in the project inherit from \texttt{AbstractDatabaseServlet}, an abstract base class that provides common functionality such as database connection management and logging. It defines shared attributes like the connection pool and logger, and exposes utility methods such as \texttt{getConnection()}, enabling consistent and secure access to the database across all servlet implementations.
+
+This layered structure allows each servlet—such as \texttt{HomeServlet}—to focus on implementing endpoint-specific logic (e.g., handling GET and POST requests through \texttt{doGet()} and \texttt{doPost()}) while leveraging the base class and interface hierarchy for configuration, resource access, and lifecycle integration.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width= 0.65\textwidth]{Resources/HomeServlet.png}
+	\caption{Servlets' class diagram}
+\end{figure}
+
+Below is the list of all servlet classes that follow the same structure as \texttt{HomeServlet}.
+
+\begin{multicols}{3}
+	\begin{itemize}
+		\item CreateCourseServlet
+		\item CreateCourseSubjectServlet
+		\item CreateNoteServlet
+		\item CreateProfessorServlet
+		\item CreateSubjectServlet
+		\item DeleteCourseByIdServlet
+		\item DeleteCourseSubjectByIdServlet
+		\item DeleteProfessorServlet
+		\item DeleteResponseServlet
+		\item DeleteSavedNotesServlet
+		\item DeleteSubjectByIdServlet
+		\item DeleteTopicServlet
+		\item DeleteYourNotesServlet
+		\item DownloadNoteServlet
+		\item EditResponseServlet
+		\item EditTopicServlet
+	   	\item FindProfessorByIdServlet
+	    \item FindSubjectByIdServlet
+	    \item FindAllProfessorServlet
+	    \item FindAllSubjectServlet
+		\item ForumServlet
+		\item HomeServlet
+		\item ModifyReviewsServlet
+		\item ResponseServlet
+		\item RestDispatcherServlet
+		\item ReviewsServlet
+		\item SaveNotesServlet
+		\item ShowAllNotesServlet
+		\item ShowCreateNoteFormServlet
+		\item ShowNewNotesServlet
+		\item ShowSavedNotesServlet
+		\item ShowSaveNewNoteFormServlet
+		\item ShowYourNotesServlet
+		\item TopicServlet
+		\item UserLoginServlet
+		\item UserProfileServlet
+		\item UserRegisterServlet
+		\item UpdateProfessorByIdServlet
+	 	\item UpdateSubjectByIdServlet
+	 	\item UpdateUserServlet
+	\end{itemize}
+\end{multicols}
+
+\noindent\textbf{Note.} Among the servlet classes, \texttt{RestDispatcherServlet} has a specific and central role: it acts as the main entry point for all REST API requests. Unlike other servlets that handle a single functionality, this servlet dispatches incoming requests to the appropriate rest-resource handler based on the request URI and HTTP method. Internally, it delegates the execution to specialized RR classes such as \texttt{CreateNoteRR}, \texttt{EditTopicRR}, or \texttt{DeleteResponseRR}, depending on the targeted resource (e.g., note, topic, or response).

@@ -1,0 +1,154 @@
+\subsubsection*{Create Response}
+
+Creates a new response to an existing topic. The topic ID must be specified in the URL. The user must be logged in. The request body must contain a valid JSON object with the response content.
+
+\begin{itemize}
+    \item URL: \texttt{/rest/response/\{topicId\}}
+    \item Method: \texttt{POST}
+    \item URL Parameters:
+    \begin{itemize}
+        \item \texttt{topicId} (required): the ID of the topic to reply to.
+    \end{itemize}
+    \item Data Parameters:
+    \begin{itemize}
+        \item JSON body:
+\begin{verbatim}
+{
+  "response": {
+    "content": "I think this topic is really helpful. Thanks!"
+  }
+}
+\end{verbatim}
+    \end{itemize}
+    \item Success Response:
+    \begin{itemize}
+        \item Code: \texttt{201 Created}
+        \item Content:
+\begin{verbatim}
+{
+  "response": {
+    "id": "xyz123abc",
+    "content": "I think this topic is really helpful. Thanks!",
+    "createdAt": "13/04/2025 15:00",
+    "lastEditedAt": "13/04/2025 15:00",
+    "owner": "student@example.com",
+    "topicId": "topic123xyz"
+  }
+}
+\end{verbatim}
+    \end{itemize}
+    \item Error Response:
+    \begin{itemize}
+        \item Code: \texttt{401 Unauthorized}
+        \item Content: \texttt{\{"message":{"text":"User not logged in.","isError":true,"errCode":"E4A1"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{400 Bad Request}
+        \item Content: \texttt{\{"message":{"text":"No JSON body found in request.","isError":true,"errCode":"E4A8"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{500 Internal Server Error}
+        \item Content: \texttt{\{"message":{"text":"Unexpected error while creating response.",\\"isError":true,"errCode":"E5A1"}\}}
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{List Responses by Topic}
+
+Returns a list of all responses related to a specific topic, identified by its ID. Optionally, responses can be filtered by the owner's email (or part of it).
+
+\begin{itemize}
+    \item URL: \texttt{/rest/response/\{topicId\}[/\{ownerFilter\}]}
+    \item Method: \texttt{GET}
+    \item URL Parameters:
+    \begin{itemize}
+        \item \texttt{topicId} (required): the ID of the topic.
+        \item \texttt{ownerFilter} (optional): filter responses by owner's email.
+    \end{itemize}
+    \item Data Parameters: None
+    \item Success Response:
+    \begin{itemize}
+        \item Code: \texttt{200 OK}
+        \item Content: (List of responses in JSON)
+    \end{itemize}
+    \item Error Response:
+    \begin{itemize}
+        \item Code: \texttt{404 Not Found}
+        \item Content: \texttt{\{"message":{"text":"No responses found.","isError":true,"errCode":"E5A0"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{500 Internal Server Error}
+        \item Content: \texttt{\{"message":{"text":"Database error while retrieving responses.",\\"isError":true,"errCode":"E5A1"}\}}
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Edit Response}
+
+Updates the content of an existing response. Only the original owner of the response can perform this operation.
+
+\begin{itemize}
+    \item URL: \texttt{/rest/response/\{id\}}
+    \item Method: \texttt{PUT}
+    \item URL Parameters:
+    \begin{itemize}
+        \item \texttt{id} (required): the ID of the response.
+    \end{itemize}
+    \item Data Parameters:
+    \begin{itemize}
+        \item JSON body: new response content.
+    \end{itemize}
+    \item Success Response:
+    \begin{itemize}
+        \item Code: \texttt{200 OK}
+        \item Content: updated response in JSON
+    \end{itemize}
+    \item Error Response:
+    \begin{itemize}
+        \item Code: \texttt{401 Unauthorized}
+        \item Content: \texttt{\{"message":{"text":"User not logged in.","isError":true,"errCode":"E4A1"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{403 Forbidden}
+        \item Content: \texttt{\{"message":{"text":"Forbidden: not response owner.","isError":true,"errCode":"E4A2"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{404 Not Found}
+        \item Content: \texttt{\{"message":{"text":"Response not found or not updated.",\\"isError":true,"errCode":"E5A0"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{500 Internal Server Error}
+        \item Content: \texttt{\{"message":{"text":"Unexpected error while updating response.",\\"isError":true,"errCode":"E5A1"}\}}
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Delete Response}
+
+Deletes an existing response. Only the response owner can perform this operation.
+
+\begin{itemize}
+    \item URL: \texttt{/rest/response/\{id\}}
+    \item Method: \texttt{DELETE}
+    \item URL Parameters:
+    \begin{itemize}
+        \item \texttt{id} (required): the ID of the response.
+    \end{itemize}
+    \item Data Parameters: None
+    \item Success Response:
+    \begin{itemize}
+        \item Code: \texttt{204 No Content}
+        \item Content: None
+    \end{itemize}
+    \item Error Response:
+    \begin{itemize}
+        \item Code: \texttt{401 Unauthorized}
+        \item Content: \texttt{\{"message":{"text":"User not logged in.","isError":true,"errCode":"E4A1"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{403 Forbidden}
+        \item Content: \texttt{\{"message":{"text":"Forbidden: not response owner.","isError":true,\\"errCode":"E4A2"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{500 Internal Server Error}
+        \item Content: \texttt{\{"message":{"text":"Database error during response deletion.",\\"isError":true,"errCode":"E5A1"}\}}
+    \end{itemize}
+\end{itemize}
+

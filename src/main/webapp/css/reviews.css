@@ -1,0 +1,122 @@
+#reviews-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.review-card {
+    position: relative;
+    border-radius: 20px;
+    border: solid 2px black;
+    width: 60%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.review-card-content {
+    display: flex;
+}
+
+.header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-content {
+    width: 67%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap-reverse;
+    gap: 20px;
+}
+
+#search-section {
+    display: flex;
+    gap: 5px;
+}
+
+.card-text-content {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    min-height: 100px;
+    justify-content: space-between;
+    gap: 20px
+}
+
+.review-subject {
+    display: flex;
+    flex-direction: column;
+}
+
+.review-subject p {
+    font-weight: 600;
+}
+
+.card-score {
+    display: flex;
+    width: 20%;
+    justify-content: right;
+    align-items: end;
+}
+
+.edit-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 5px;
+    width: 100%;
+}
+
+.star {
+    width: 22px;
+    height: 22px;
+}
+
+@media (max-width: 1050px) {
+    .card-text-content {
+        width: 60%;
+    }
+
+    .card-score {
+        width: 40%;
+    }
+}
+
+@media (max-width: 900px) {
+    .review-card-content {
+        flex-direction: column;
+    }
+
+    .card-score {
+        width: 100%;
+    }
+
+    .card-text-content {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .edit-section {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 778px) {
+    .header-content {
+        justify-content: center;
+        width: 90%;
+    }
+
+    .review-card {
+        width: 90%;
+    }
+}

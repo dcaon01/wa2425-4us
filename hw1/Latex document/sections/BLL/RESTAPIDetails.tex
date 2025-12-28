@@ -1,0 +1,269 @@
+\subsection{REST API Details}
+
+\subsubsection*{Show Note}
+
+Returns a json representation about a \texttt{Note} and it's metadata based on the provided id.
+
+\begin{itemize}
+	\item URL: \texttt{/note/\{id\}}
+	\item Method: \texttt{GET}
+	\item URL Parameters: \texttt{id=[string 10]} – the ID of the note to retrieve
+	\item Data Parameters: None
+	\item Success Response:
+	\begin{itemize}
+		\item Code: \texttt{200 OK}
+		\item Content: \texttt{\{"note":\{"id":"xxxxxxxxxx", "description":"test 3", "createdAt":"2025-04-05 16:07:18.0", "lastEditedAt":"2025-04-05 16:07:18.0",\\ "owner":"riccardo.dalmaschio02@gmail.com",\\ "courseSubjectId":"qwertyuiop", "file":"yy...yy"\}\}}
+		
+	\end{itemize}
+	\item Error Response:
+	\begin{itemize}
+		\item Code: \texttt{404 Not Found}
+		\item Content: \texttt{\{"message":\{"text":"Note xxxxxxxxxx not found. Cannot read it.",
+		"isError":true,
+		"errCode":"E5A3"\}\}}
+	\end{itemize}
+	OR
+	\begin{itemize}
+	\item Code: \texttt{400 Bad Request}
+	\item Content: \texttt{\{"message":\{"text":"Cannot read the note: wrong format for URI /note/\{id\}.",
+	"isError":true,
+	"errCode":"E4A7"\}\}}
+	\end{itemize}
+	OR
+	\begin{itemize}
+	\item Code: \texttt{500 Internal Server Error}
+	\item Content: \texttt{\{"message":\{"text":"Cannot read the note:\\unexpected database error.",
+	"isError":true,
+	"errCode":"E5A1"\}\}}
+	\end{itemize}
+\end{itemize}
+\subsubsection*{Create Subject}
+
+Creates a new subject in a data base.
+
+\begin{itemize} 
+	\item URL: \texttt{/rest/subject} 
+	\item Method: \texttt{POST} 
+	\item Data Parameters: 
+	\begin{itemize} 
+		\item \texttt{id} (required): The ID of the subject (must be between 1 and 10 characters). 
+		\item \texttt{name} (required): The name of the subject. 
+	\end{itemize}
+	\item Success Response: 
+	\begin{itemize} 
+		\item Code: \texttt{201 Created} 
+		\item Content: \texttt{{"id":"S12345","name":"Physics 1"}} 
+	\end{itemize} 
+	\item Error Response: 
+	\begin{itemize} 
+		\item Code: \texttt{400 Bad Request} 
+		\item Content: \texttt{{"message":{"text":"Invalid request body or format","isError":true,"errCode":"E4A8"}}}
+	\end{itemize} 
+	OR
+	\begin{itemize} 
+		\item Code: \texttt{409 Conflict} 
+		\item Content: \texttt{{"message":{"text":"Subject already exists.","isError":true,"errCode":"E003"}}}
+	\end{itemize} 
+	OR
+	\begin{itemize} 
+		\item Code: \texttt{500 Internal Server Error} 
+		\item Content: \texttt{{"message":{"text":"Unexpected error while creating the\\ subject.","isError":true,"errCode":"E200"}}}
+	\end{itemize} 
+\end{itemize}
+\subsubsection*{Create Professor}
+
+Creates a new professor in the database.
+
+\begin{itemize} 
+	\item URL: \texttt{/rest/professor} 
+	\item Method: \texttt{POST} 
+	\item Data Parameters: 
+	\begin{itemize} 
+		\item \texttt{id} (required): The ID of the professor (should be unique). 
+		\item \texttt{name} (required): The name of the professor.
+		\item \texttt{surname} (required): The surname of the professor.
+	\end{itemize}
+	\item Success Response: 
+	\begin{itemize} 
+		\item Code: \texttt{201 Created} 
+		\item Content: \texttt{{"id":"P12345","name":"John","surname":"Doe"}} 
+	\end{itemize} 
+	\item Error Response: 
+	\begin{itemize} 
+		\item Code: \texttt{400 Bad Request} 
+		\item Content: \texttt{{"message":{"text":"Invalid request body or format","isError":true,"errCode":"E4A8"}}}
+	\end{itemize} 
+	OR
+	\begin{itemize} 
+		\item Code: \texttt{409 Conflict} 
+		\item Content: \texttt{{"message":{"text":"Professor already exists.","isError":true,"errCode":"E003"}}}
+	\end{itemize} 
+	OR
+	\begin{itemize} 
+		\item Code: \texttt{500 Internal Server Error} 
+		\item Content: \texttt{{"message":{"text":"Unexpected error while creating the\\ professor.","isError":true,"errCode":"E200"}}}
+	\end{itemize} 
+\end{itemize}
+
+
+\subsubsection*{Find All Professors}
+
+Returns a JSON representation of all professors in the system.
+
+\begin{itemize} \item URL: \texttt{rest/professors} \item Method: \texttt{GET} \item URL Parameters: None \item Data Parameters: None \item Success Response:
+	 \begin{itemize} \item Code: \texttt{200 OK} \item Content: \texttt{{"professors": [{ "id": "prof01", "name": "John", "surname": "Doe" }, ... ]}}
+	 \end{itemize}
+	  \item Error Response: \begin{itemize} \item Code: \texttt{404 Not Found} \item Content: \texttt{{"message":{"text":"No professors found.",""isError": true, "errCode":"E5A3"}}} \end{itemize} OR
+	   \begin{itemize} \item Code: \texttt{500 Internal Server Error} \item Content: \texttt{{"message":{"text":"Unable to retrieve professors:\\ unexpected database error.",""isError": true, "errCode":"E5A4"}}}
+ \end{itemize} 
+\end{itemize}
+
+
+\subsubsection*{Find All Subjects}
+
+Returns a JSON array containing all \texttt{Subject} resources available in the database.
+
+\begin{itemize}
+	\item URL: \texttt{/rest/subjects}
+	\item Method: \texttt{GET}
+	\item URL Parameters: None
+	\item Data Parameters: None
+	\item Success Response:
+	\begin{itemize}
+		\item Code: \texttt{200 OK}
+		\item Content: \texttt{\{"subjects":[\{"id":"abcdef1234","name":"Mathematics"\}, ...]\}}
+	\end{itemize}
+	\item Error Response:
+	\begin{itemize}
+		\item Code: \texttt{404 Not Found}
+		\item Content: \texttt{\{"message":\{"text":"No subjects found.","isError":true,"errCode":"E5A3"\}\}}
+	\end{itemize}
+	OR
+	\begin{itemize}
+		\item Code: \texttt{500 Internal Server Error}
+		\item Content: \texttt{\{"message":\{"text":"Unable to retrieve subjects:\\ unexpected database error.","isError":true,"errCode":"E5A1"\}\}}
+	\end{itemize}
+\end{itemize}
+\subsubsection*{Find Professor by ID}
+
+Returns the details of a professor identified by their \texttt{id}.
+
+\begin{itemize}
+	\item URL: \texttt{/rest/professor/{id}}
+	\item Method: \texttt{GET}
+	\item URL Parameters: 
+	\begin{itemize}
+		\item \texttt{id} (required): The ID of the professor to retrieve.
+	\end{itemize}
+	\item Data Parameters: None
+	\item Success Response:
+	\begin{itemize}
+		\item Code: \texttt{200 OK}
+		\item Content: \texttt{\{"id":"abcdef1234","name":"John","surname":"Doe"\}}
+	\end{itemize}
+	\item Error Response:
+	\begin{itemize}
+		\item Code: \texttt{400 Bad Request}
+		\item Content: \texttt{\{"message":\{"text":"Cannot read the professor:\\wrong format for URI /professor/{id}.","isError":true,"errCode":"E4A7"\}\}}
+	\end{itemize}
+	OR
+	\begin{itemize}
+		\item Code: \texttt{404 Not Found}
+		\item Content: \texttt{\{"message":\{"text":"Professor {id} not found.\\ Cannot read it.","isError":true,"errCode":"E7A3"\}\}}
+	\end{itemize}
+	OR
+	\begin{itemize}
+		\item Code: \texttt{500 Internal Server Error}
+		\item Content: \texttt{\{"message":\{"text":"Cannot read the professor: \\unexpected database error.","isError":true,"errCode":"E7A1"\}\}}
+	\end{itemize}
+\end{itemize}
+
+\subsubsection*{Find Subject by ID}
+
+Returns the details of a subject identified by their \texttt{id}.
+
+\begin{itemize}
+	\item URL: \texttt{/rest/subject/{id}}
+	\item Method: \texttt{GET}
+	\item URL Parameters: 
+	\begin{itemize}
+		\item \texttt{id} (required): The ID of the subject to retrieve.
+	\end{itemize}
+	\item Data Parameters: None
+	\item Success Response:
+	\begin{itemize}
+		\item Code: \texttt{200 OK}
+		\item Content: \texttt{\{"id":"12345","name":"Mathematics"\}}
+	\end{itemize}
+	\item Error Response:
+	\begin{itemize}
+		\item Code: \texttt{400 Bad Request}
+		\item Content: \texttt{\{"message":\{"text":"Cannot read the subject:\\ wrong format for URI /subject/{id}.","isError":true,"errCode":"E4A7"\}\}}
+	\end{itemize}
+	OR
+	\begin{itemize}
+		\item Code: \texttt{404 Not Found}
+		\item Content: \texttt{\{"message":\{"text":"Subject {id} not found.\\ Cannot read it.","isError":true,"errCode":"E6A3"\}\}}
+	\end{itemize}
+	OR
+	\begin{itemize}
+		\item Code: \texttt{500 Internal Server Error}
+		\item Content: \texttt{\{"message":\{"text":"Cannot read the subject:\\ unexpected database error.","isError":true,"errCode":"E6A1"\}\}}
+	\end{itemize}
+\end{itemize}
+\subsubsection*{Delete Professor by ID}
+
+Deletes a professor identified by their \texttt{id}.
+
+\begin{itemize} \item URL: \texttt{/rest/professor/{id}} \item Method: \texttt{DELETE} \item URL Parameters: 
+	\begin{itemize} \item \texttt{id} (required): The ID of the professor to delete. 
+	\end{itemize} \item Data Parameters: None \item Success Response: \begin{itemize} \item Code: \texttt{200 OK} \item Content: \texttt{{"message":"Professor {id} successfully deleted."}}
+	 \end{itemize} \item Error Response: 
+	\begin{itemize} \item Code: \texttt{400 Bad Request} \item Content: \texttt{{"message":{"text":"Cannot delete the professor:\\ wrong format for URI /professor/{id}.","isError":true,"errCode":"E4A9"}}} 
+	\end{itemize} OR 
+	\begin{itemize} \item Code: \texttt{404 Not Found} \item Content: \texttt{{"message":{"text":"Professor {id} not found.\\ Cannot delete it.","isError":true,"errCode":"E5A4"}}} \end{itemize} OR
+	 \begin{itemize} \item Code: \texttt{500 Internal Server Error} \item Content: \texttt{{"message":{"text":"Cannot delete the professor:\\ unexpected database error.","isError":true,"errCode":"E5A0"}}}
+	  \end{itemize}
+   \end{itemize}
+   \subsubsection*{Delete Subject by ID}
+   
+   Deletes a subject identified by their \texttt{id}.
+   
+   \begin{itemize} \item URL: \texttt{/rest/subject/{id}} \item Method: \texttt{DELETE} \item URL Parameters:
+   	 \begin{itemize} \item \texttt{id} (required): The ID of the subject to delete. 
+   	 \end{itemize} \item Data Parameters: None \item Success Response: \begin{itemize} \item Code: \texttt{200 OK} \item Content: \texttt{{"message":"Subject {id} successfully deleted."}} \end{itemize} \item Error Response: \begin{itemize} \item Code: \texttt{400 Bad Request} \item Content: \texttt{{"message":{"text":"Cannot delete the subject:\\ wrong format for URI /subject/{id}.","isError":true,"errCode":"E4A9"}}} 
+   	\end{itemize} OR 
+   	\begin{itemize} \item Code: \texttt{404 Not Found} \item Content: \texttt{{"message":{"text":"Subject {id} not found.\\ Cannot delete it.","isError":true,"errCode":"E5A4"}}} \end{itemize} OR 
+   	\begin{itemize} \item Code: \texttt{409 Conflict} \item Content: \texttt{{"message":{"text":"Cannot delete the subject:\\ it is referenced in one or more courses.","isError":true,"errCode":"E5A5"}}} 
+   	\end{itemize} OR 
+   	\begin{itemize} \item Code: \texttt{500 Internal Server Error} \item Content: \texttt{{"message":{"text":"Cannot delete the subject:\\ unexpected database error.","isError":true,"errCode":"E5A0"}}} 
+   \end{itemize}
+ \end{itemize}
+ \subsubsection*{Update Professor by ID}
+ 
+ Updates a professor identified by their \texttt{id}.
+ 
+ \begin{itemize} \item URL: \texttt{/rest/professor/{id}} \item Method: \texttt{PUT} \item URL Parameters: \begin{itemize} \item \texttt{id} (required): The ID of the professor to update. 
+ 	\end{itemize} \item Data Parameters: \begin{itemize} \item \texttt{id} (required): The ID of the professor to update. \item \texttt{name} (required): The updated first name of the professor. \item \texttt{surname} (required): The updated last name of the professor. \end{itemize} \item Success Response: 
+ 	\begin{itemize} \item Code: \texttt{200 OK} \item Content: \texttt{{"id":"P12345","name":"John","surname":"Doe"}} \end{itemize} \item Error Response: \begin{itemize} \item Code: \texttt{400 Bad Request} \item Content: \texttt{{"message":{"text":"Invalid request body or format",\\"isError":true,"errCode":"E4A8"}}} \end{itemize} OR
+ 	 \begin{itemize} \item Code: \texttt{404 Not Found} \item Content: \texttt{{"message":{"text":"Professor {id} not found.",\\"isError":true,"errCode":"E5A4"}}} \end{itemize} OR
+ 	 \begin{itemize} \item Code: \texttt{500 Internal Server Error} \item Content: \texttt{{"message":{"text":"Unexpected error while updating the professor.",\\"isError":true,"errCode":"E200"}}}
+ 	 \end{itemize} 
+ \end{itemize}
+ \subsubsection*{Update Subject by ID}
+ 
+ Updates a subject identified by their \texttt{id}.
+ 
+ \begin{itemize} \item URL: \texttt{/rest/subject/{id}} \item Method: \texttt{PUT} \item URL Parameters: \begin{itemize} \item \texttt{id} (required): The ID of the subject to update. 
+ 	\end{itemize} \item Data Parameters: \begin{itemize} \item \texttt{id} (required): The ID of the subject to update. \item \texttt{name} (required): The updated name of the subject. \item \texttt{description} (required): The updated description of the subject.
+ 	 \end{itemize} \item Success Response: \begin{itemize} \item Code: \texttt{200 OK} \item Content: \texttt{{"id":"S12345","name":"Physics 2","description":"Advanced topics in Physics"}} 
+ 	 \end{itemize} \item Error Response: 
+ 	 \begin{itemize} \item Code: \texttt{400 Bad Request} \item Content: \texttt{{"message":{"text":"Invalid request body or format",\\"isError":true,"errCode":"E4A8"}}} \end{itemize} OR
+ 	 \begin{itemize} \item Code: \texttt{404 Not Found} \item Content: \texttt{{"message":{"text":"Subject {id} not found.","isError":true,"errCode":"E5A4"}}} \end{itemize} OR
+ 	 \begin{itemize} \item Code: \texttt{500 Internal Server Error} \item Content: \texttt{{"message":{"text":"Unexpected error while updating the subject.",\\"isError":true,"errCode":"E200"}}} 
+ 	\end{itemize} 
+ \end{itemize}
+ 
+ 
+\input{sections/BLL/subsections/forum}
+\input{sections/BLL/subsections/responses}

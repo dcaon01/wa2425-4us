@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:17
+    container_name: forus-db
+    environment:
+      - POSTGRES_USER=forus
+      - POSTGRES_PASSWORD=forus
+      - POSTGRES_DB=forus
+    volumes:
+      - ./database/forus.sql:/docker-entrypoint-initdb.d/forus.sql
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - forus-network
+
+  web:
+    image: tomcat:latest
+    container_name: forus-web
+    volumes:
+      - ./target/forus-1.0.war:/usr/local/tomcat/webapps/forus.war
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+    networks:
+      - forus-network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: forus-pgadmin
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@forus.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    networks:
+      - forus-network
+
+volumes:
+  pg_data:
+
+networks:
+  forus-network:
+    driver: bridge

@@ -1,0 +1,796 @@
+/* Global and Shared Styles */
+
+html {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+h1 {
+    margin: 0px;
+}
+
+@media (max-width: 400px) {
+    h1 {
+        font-size: 2rem;
+        text-align: center;
+    }
+}
+
+h2 {
+    margin: 0px;
+    font-weight: 300;
+}
+
+h3 {
+    margin: 0px;
+}
+
+h4 {
+    margin: 0px;
+}
+
+body {
+    padding: 0px;
+    margin: 0px;
+    font-family: "Poppins", sans-serif;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-height: 90vh;
+    padding-top: 70px;
+}
+
+div {
+    padding: 0px;
+    margin: 0px;
+}
+
+input {
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: solid 1px black;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.8rem;
+    width: 100%;
+}
+
+p {
+    margin: 0px;
+}
+
+.content-link {
+    color: black;
+    user-select: none;
+}
+
+.content-link:hover {
+    text-decoration: none;
+}
+
+ul {
+    padding-inline-start: 15px;
+    margin: 0px;
+}
+
+textarea {
+    border: solid 1px black;
+    border-radius: 20px;
+    font-family: "Poppins", sans-serif;
+    padding: 5px 10px;
+}
+
+select {
+    border: solid 1px black;
+    padding: 5px 10px;
+    font-family: "Poppins", sans-serif;
+    border-radius: 20px;
+    width: 100%;
+}
+
+/* Layout for every page */
+.page-content {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    position: relative;
+    box-sizing: border-box;
+    padding: 50px 70px 120px 70px;
+    gap: 30px;
+}
+
+.page-title-container {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.page-title {
+    color: black;
+    text-align: center;
+}
+
+/* For Notes, Forum, Reviews */
+.functionalities-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Navbar */
+#desktop-navbar-container {
+    position: absolute;
+    z-index: 10;
+    top: 0px;
+    left: 0px;
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 0px 20px;
+    background-color: white;
+}
+
+#mobile-navbar-container {
+    position: absolute;
+    z-index: 10;
+    top: 0px;
+    left: 0px;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0px 20px;
+    background-color: white;
+}
+
+#mobile-navbar-header {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#mobile-navbar-content {
+    background-color: white;
+    width: 100%;
+    display: flex;
+    transition: height 0.2s ease;
+    justify-content: center;
+}
+
+#mobile-links-container {
+    transition: opacity 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    gap: 10px;
+}
+
+#mobile-navbar-menu-button {
+    height: 40px;
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    border-radius: 5px;
+}
+
+span {
+    position: absolute;
+    background-color: black;
+    width: 30px;
+    height: 2px;
+    border-radius: 1px;
+    display: block;
+    transition: transform 0.5s, width 0.5s;
+}
+
+#mobile-navbar-menu-button:hover {
+    cursor: pointer;
+}
+
+.line1 {
+    transform: translateY(-10px);
+}
+
+#mobile-navbar-menu-button .toggleLine1 {
+    transform: translateY(0px) rotate(45deg);
+}
+
+#mobile-navbar-menu-button .toggleLine2 {
+    width: 0%;
+}
+
+.line3 {
+    transform: translateY(10px);
+}
+
+#mobile-navbar-menu-button .toggleLine3 {
+    transform: translateY(0px) rotate(-45deg);
+}
+
+#logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#links-container {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.nav-link {
+    text-decoration: none;
+    user-select: none;
+    color: black;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+}
+
+.register-profile-button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: "Poppins", sans-serif;
+}
+
+.button-icon {
+    width: 15px;
+    height: 15px;
+}
+
+.register-profile-button:hover .button-icon {
+    filter: invert(29%) sepia(95%) saturate(7464%) hue-rotate(352deg) brightness(101%) contrast(108%);
+}
+
+.primary-button:hover .button-icon {
+    filter: invert(29%) sepia(95%) saturate(7464%) hue-rotate(352deg) brightness(101%) contrast(108%);
+}
+
+#logo-image {
+    height: 70px;
+    width: 70px;
+}
+
+#opaque-black-ground {
+    position: fixed;
+    background-color: black;
+    opacity: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    transition: opacity 0.2s ease;
+}
+
+#opaque-black-ground:hover {
+    cursor: pointer;
+}
+
+@media (min-width: 619px) {
+    #mobile-navbar {
+        display: none;
+    }
+}
+
+@media (max-width: 619px) {
+    #desktop-navbar-container {
+        display: none;
+    }
+}
+
+/* Footer */
+#footer-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#footer-info-section {
+    width: 100%;
+    background-color: #ff3131;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    color: white;
+    padding: 30px 70px;
+    box-sizing: border-box;
+}
+
+.footer-info-subsection {
+    text-align: center;
+    align-items: baseline;
+}
+
+#copyright-section {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 0px;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    #footer-info-section {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+/* Buttons */
+.primary-button {
+    color: white;
+    background-color: #ff3131;
+    border-radius: 20px;
+    padding: 5px 15px;
+    text-decoration: none;
+    border: none;
+    box-sizing: border-box;
+    font-size: 1rem;
+    transition: background-color 0.2s ease, outline 0.2s ease, color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.primary-button:hover {
+    cursor: pointer;
+    outline: 2px solid #ff3131;
+    color: #ff3131;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+.secondary-button {
+    background-color: #eee;
+    color: #333;
+    border-radius: 20px;
+    padding: 8px 16px;
+    border: none;
+    font-size: 0.9rem;
+    vertical-align: middle;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+}
+
+.reset-button:hover {
+    background-color: #ddd;
+}
+
+.secondary-button:hover {
+    background-color: #ddd;
+}
+
+/* NOTES */
+.notes-section {
+    background-color: #fff6f6;
+    border: 1px solid #ffcccc;
+    border-radius: 10px;
+    padding: 25px 30px;
+    margin: 0 auto 20px auto;
+    box-shadow: 0px 3px 8px rgba(255, 49, 49, 0.05);
+    transition: box-shadow 0.2s ease, background-color 0.3s ease;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    width: 100%;
+    max-width: 600px;
+    box-sizing: border-box;
+}
+
+.notes-section-span {
+    color: #555;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.notes-form {
+    margin-right: 2%;
+    display: inline;
+}
+
+
+@media (max-width: 600px) {
+    .notes-form {
+        display: block;
+        margin-bottom: 10px;
+        /* add vertical spacing */
+        padding-top: 0;
+    }
+}
+
+.checkbox {
+    width: auto;
+}
+
+/*---------------*/
+.note-header-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.note-title {
+    margin: 0;
+    font-weight: 600;
+}
+
+.checkbox {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+/* Mobile view: put checkbox to top-right */
+@media (max-width: 600px) {
+    .note-header-wrapper {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .checkbox {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .note-title {
+        order: 1;
+        flex: 1;
+    }
+}
+
+.custom-file-label-notes {
+    display: inline-block;
+    background-color: #ff3131;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+}
+
+.custom-file-label-notes:hover {
+    background-color: #e02727;
+}
+
+/* -------- create-note-form ---------------- */
+.note-form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.note-form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-button-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (max-width: 500px) {
+    .form-button-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.custom-file-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.file-name-placeholder {
+    font-size: 0.85rem;
+    color: #555;
+    font-style: italic;
+    padding-left: 10px;
+}
+
+.custom-file-wrapper-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.file-name-placeholder {
+    font-size: 0.85rem;
+    color: #555;
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
+}
+
+@media (max-width: 600px) {
+    .file-name-placeholder {
+        max-width: 100%;
+    }
+}
+
+.note-form-container label {
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+/* Unify styling between input and select */
+.notes-input,
+.notes-select {
+    width: 100%;
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid black;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+}
+
+
+/* ------ show-saved-notes-result ----- */
+.download-icon-button {
+    background-color: #eee;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.download-icon-button:hover {
+    background-color: #ddd;
+}
+
+.download-icon-button i {
+    color: #333;
+}
+
+.notes-button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .notes-button-group {
+        flex-direction: column;
+        align-items: center;
+        /* 🔥 centers each button on mobile too */
+        gap: 8px;
+    }
+
+    .notes-form {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+}
+
+
+.note-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.note-header-wrapper-saved-notes {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.note-title-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.note-download-form {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+@media (max-width: 600px) {
+    .note-download-form {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        top: auto;
+        margin: 10px;
+    }
+
+    .note-content-wrapper {
+        padding-bottom: 45px;
+        /* room for download button */
+    }
+}
+
+.center-form {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.center-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Profile and User related */
+.username-tag {
+    font-size: 1.2rem;
+    color: #6d6d6d;
+    text-decoration: none;
+    user-select: none;
+}
+
+.username-tag:hover {
+    text-decoration: underline;
+}
+
+/* Message banner */
+#message-banner {
+    position: fixed;
+    padding: 10px;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    right: 20px;
+    bottom: 100px;
+    z-index: 10;
+}
+
+.good-message {
+    box-sizing: border-box;
+    border: solid 1px #2aa80a;
+    background-color: #baff6a;
+    color: #2aa80a;
+}
+
+.bad-message {
+    box-sizing: border-box;
+    border: solid 1px #a80a0a;
+    background-color: #ff6a6a;
+    color: #a80a0a;
+}
+
+@keyframes moveUp {
+    0% {
+        bottom: 0px;
+        opacity: 0;
+    }
+
+    100% {
+        bottom: 100px;
+        opacity: 1;
+    }
+}
+
+@keyframes moveDown {
+    0% {
+        bottom: 100px;
+        opacity: 1;
+    }
+
+    100% {
+        bottom: 0px;
+        opacity: 0;
+    }    
+}
+
+.moveUp {
+    animation: moveUp 1s ease-in-out;
+}
+
+.moveDown {
+    animation: moveDown 1s ease-in-out;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0px; left: 0px;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Loader */
+.loader-container {
+    position: relative;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+}
+
+.loader {
+    border: 6px solid grey;
+    border-radius: 50%;
+    border-top-color: black;
+    animation: spin 1s infinite ease-in-out;
+    height: 20px;
+    width: 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}

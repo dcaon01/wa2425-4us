@@ -1,0 +1,175 @@
+\subsubsection*{Show All Topics}
+Returns a JSON list of all discussion topics available in the forum. Each topic includes its ID, title, description, creation and last modification timestamps, and the author's email.
+
+\begin{itemize}
+    \item URL: \texttt{/rest/forum}
+    \item Method: \texttt{GET}
+    \item URL Parameters: None
+    \item Data Parameters: None
+    \item Success Response:
+    \begin{itemize}
+        \item Code: \texttt{200 OK}
+        \item Content:
+\begin{verbatim}
+{
+  "resources": [
+    {
+      "topic": {
+        "id": "gxdpQ0jvhh",
+        "title": "General Discussion",
+        "description": "description example",
+        "createdAt": "13/04/2025 14:32",
+        "lastEditedAt": "13/04/2025 14:32",
+        "owner": "user@example.com"
+      }
+    }
+  ]
+}
+\end{verbatim}
+    \end{itemize}
+    \item Error Response:
+    \begin{itemize}
+        \item Code: \texttt{404 Not Found}
+        \item Content: \texttt{\{"message":{"text":"No topics found.","isError":true,"errCode":"E5A0"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{500 Internal Server Error}
+        \item Content: \texttt{\{"message":{"text":"Database error while retrieving topics.",\\"isError":true,"errCode":"E5A1"}\}}
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Show Topic by ID}
+Returns a JSON representation of a \texttt{Topic} and its metadata based on the provided ID. The topic must exist in the system.
+
+\begin{itemize}
+    \item URL: \texttt{/rest/topic/\{id\}}
+    \item Method: \texttt{GET}
+    \item URL Parameters:
+    \begin{itemize}
+        \item \texttt{id} (required): The ID of the topic to retrieve.
+    \end{itemize}
+    \item Data Parameters: None
+    \item Success Response:
+    \begin{itemize}
+        \item Code: \texttt{200 OK}
+        \item Content:
+\begin{verbatim}
+{
+  "topic": {
+    "id": "gxdpQ0jvhh",
+    "title": "General Discussion",
+    "description": "description example",
+    "createdAt": "13/04/2025 14:32",
+    "lastEditedAt": "13/04/2025 14:32",
+    "owner": "user@example.com"
+  }
+}
+\end{verbatim}
+    \end{itemize}
+    \item Error Response:
+    \begin{itemize}
+        \item Code: \texttt{400 Bad Request}
+        \item Content: \texttt{\{"message":{"text":"Missing topic ID.","isError":true,"errCode":"E4A7"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{404 Not Found}
+        \item Content: \texttt{\{"message":{"text":"Topic not found.","isError":true,"errCode":"E5A0"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{500 Internal Server Error}
+        \item Content: \texttt{\{"message":{"text":"Database error.","isError":true,"errCode":"E5A1"}\}}
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Edit Topic}
+Updates an existing topic with new title and description. Only the topic owner can perform this operation.
+
+\begin{itemize}
+    \item URL: \texttt{/rest/topic/\{id\}}
+    \item Method: \texttt{PUT}
+    \item URL Parameters:
+    \begin{itemize}
+        \item \texttt{id} (required): The ID of the topic to edit.
+    \end{itemize}
+    \item Data Parameters:
+    \begin{itemize}
+        \item JSON Body:
+\begin{verbatim}
+{
+  "topic": {
+    "title": "Updated title",
+    "description": "Updated description"
+  }
+}
+\end{verbatim}
+    \end{itemize}
+    \item Success Response:
+    \begin{itemize}
+        \item Code: \texttt{200 OK}
+        \item Content:
+\begin{verbatim}
+{
+  "topic": {
+    "id": "gxdpQ0jvhh",
+    "title": "Updated title",
+    "description": "Updated description",
+    "createdAt": "13/04/2025 11:00",
+    "lastEditedAt": "13/04/2025 14:32",
+    "owner": "user@example.com"
+  }
+}
+\end{verbatim}
+    \end{itemize}
+    \item Error Response:
+    \begin{itemize}
+        \item Code: \texttt{401 Unauthorized}
+        \item Content: \texttt{\{"message":{"text":"User not logged in.","isError":true,"errCode":"E4A1"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{403 Forbidden}
+        \item Content: \texttt{\{"message":{"text":"Forbidden: not topic owner.","isError":true,"errCode":"E4A2"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{400 Bad Request}
+        \item Content: \texttt{\{"message":{"text":"Missing topic ID.","isError":true,"errCode":"E4A7"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{500 Internal Server Error}
+        \item Content: \texttt{\{"message":{"text":"Unexpected error while updating topic.",\\"isError":true,"errCode":"E5A1"}\}}
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Delete Topic}
+Deletes a topic identified by its ID. Only the topic owner can perform this operation. Associated responses are removed via \texttt{ON DELETE CASCADE}.
+
+\begin{itemize}
+    \item URL: \texttt{/rest/topic/\{id\}}
+    \item Method: \texttt{DELETE}
+    \item URL Parameters:
+    \begin{itemize}
+        \item \texttt{id} (required): The ID of the topic to delete.
+    \end{itemize}
+    \item Data Parameters: None
+    \item Success Response:
+    \begin{itemize}
+        \item Code: \texttt{204 No Content}
+        \item Content: None
+    \end{itemize}
+    \item Error Response:
+    \begin{itemize}
+        \item Code: \texttt{401 Unauthorized}
+        \item Content: \texttt{\{"message":{"text":"User not logged in.","isError":true,"errCode":"E4A1"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{403 Forbidden}
+        \item Content: \texttt{\{"message":{"text":"Forbidden: not topic owner.","isError":true,"errCode":"E4A2"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{400 Bad Request}
+        \item Content: \texttt{\{"message":{"text":"Missing topic ID.","isError":true,"errCode":"E4A7"}\}}
+    \end{itemize} OR
+    \begin{itemize}
+        \item Code: \texttt{500 Internal Server Error}
+        \item Content: \texttt{\{"message":{"text":"Database error during topic deletion.",\\"isError":true,"errCode":"E5A1"}\}}
+    \end{itemize}
+\end{itemize}

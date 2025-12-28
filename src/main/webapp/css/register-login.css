@@ -1,0 +1,70 @@
+/* Register and Login */
+#session-form-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#session-form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    border: solid 2px black;
+    border-radius: 20px;
+    gap: 10px;
+}
+
+.form-input-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#session-form-button {
+    margin-top: 20px;
+    width: 100%;
+}
+
+#error-messages-container {
+    box-sizing: border-box;
+    width: 100%;
+    border: solid 1px #a80a0a;
+    background-color: #ff6a6a;
+    color: #a80a0a;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 0.8rem;
+}
+
+#already-section {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    font-size: 0.8rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.buttons-section {
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.label-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.password-icon {
+    height: 20px;
+    width: 20px;
+}
+
+.password-icon:hover {
+    cursor: pointer;
+}

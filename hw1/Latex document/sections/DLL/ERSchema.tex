@@ -1,0 +1,86 @@
+\subsection{Entity-Relationship Schema}
+
+%\includegraphics[]{ERSchema.pdf}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Resources/4US-db.drawio.pdf}
+	\caption{Entity relationship schema}
+\end{figure}
+
+
+%Describe here your ER schema
+
+
+
+The ER schema is composed of several entities that structure the main components of the system: users, courses, subjects, notes, reviews, discussions, and professors. Each entity is defined with its own attributes and relationships to ensure data consistency and support user interactions within the platform. The schema also includes associative tables to manage many-to-many relationships and temporal academic structures—such as the \texttt{COURSES\_SUBJECTS} table, which links subjects to specific courses for a given semester and year, while also indicating whether that combination is still valid.
+
+
+\subsubsection*{Users}
+The \texttt{USERS} entity stores information about registered users, including both students and administrators. Attributes include personal information (email, name, surname), authentication data (username, password, salt), and optional details such as a user description and a reference to their enrolled course.
+
+\begin{itemize}
+	\item \textbf{Primary Key:} \texttt{email}
+	\item \textbf{Relationships:}
+	\begin{itemize}
+		\item \texttt{USERS} \textbf{attend} one \texttt{COURSE}
+		\item \texttt{USERS} \textbf{publish} and \textbf{save} \texttt{NOTES}
+		\item \texttt{USERS} \textbf{create} \texttt{TOPICS} and \textbf{write} \texttt{RESPONSES}
+		\item \texttt{USERS} \textbf{write} \texttt{REVIEWS} for professors and subjects
+	\end{itemize}
+\end{itemize}
+
+\subsubsection*{Courses and Subjects}
+The system separates \texttt{COURSES} (e.g., Computer Engineering) from individual \texttt{SUBJECTS} (e.g., Web Applications) using a join entity \texttt{COURSES\_SUBJECTS}, which tracks when and how a subject is offered within a course.
+
+\begin{itemize}
+	\item \texttt{COURSES}: ID, name, and associated school
+	\item \texttt{SUBJECTS}: ID and name
+	\item \texttt{COURSES\_SUBJECTS}:
+	\begin{itemize}
+		\item \textbf{Composite relation:} \texttt{course}, \texttt{subject}
+		\item Additional fields: \texttt{semester}, \texttt{year}, \texttt{isExpired}
+	\end{itemize}
+\end{itemize}
+
+\subsubsection*{Notes}
+The \texttt{NOTES} entity represents digital notes shared by students. Each note is tied to a specific \texttt{COURSES\_SUBJECTS} entry and contains metadata such as creation and last-edited timestamps. It also provides a field for a brief description of the document shared.
+
+\begin{itemize}
+	\item \textbf{Primary Key:} \texttt{id}
+	\item \textbf{Foreign Keys:} \texttt{owner (USERS)}, \texttt{courseSubjectId (COURSES\_SUBJECTS)}
+	\item Users can save notes using the \texttt{SAVED\_NOTES} junction table.
+\end{itemize}
+
+\subsubsection*{Discussion Topics and Responses}
+The platform incorporates a forum-like feature where users can open \texttt{TOPICS} and contribute \texttt{RESPONSES}.
+
+\begin{itemize}
+	\item \texttt{TOPICS}: Created by users, include a title and description
+	\item \texttt{RESPONSES}: Connected to a specific topic, written by users
+	\item Each entry contains timestamps to track edits
+\end{itemize}
+
+\subsubsection*{Reviews}
+The \texttt{REVIEWS} table allows users to review either a professor or a subject. Each review includes a numerical score, description, and timestamps.
+
+\begin{itemize}
+	\item \textbf{Foreign Keys:} \texttt{user (USERS)}, \texttt{subject (COURSES\_SUBJECTS)}, \texttt{professor (PROFESSORS)}
+\end{itemize}
+
+\subsubsection*{Professors}
+\texttt{PROFESSORS} are described with a simple structure including ID, name, and surname. Professors can be reviewed by users and associated with general information.
+\begin{itemize}
+	\item \textbf{Primary Key:id} 
+\end{itemize}
+
+\subsubsection*{Summary of Key Relationships}
+
+The relational structure defines how the main entities interact with each other throughout the platform's operations:
+
+\begin{itemize}
+	\item Each user is enrolled in a single course, while each course can include multiple subjects across different semesters.
+	\item Notes are uploaded by users and are linked to specific course-subject offerings.
+	\item Discussions are structured into topics created by users, with responses forming threaded replies.
+	\item Professors or subjects and can be evaluated by users through reviews.
+\end{itemize}
+
